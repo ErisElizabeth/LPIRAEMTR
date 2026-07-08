@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LPIRAEMTR</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div
+      id="acquisitionOverlay"
+      class="acquisition active"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="hex-spinner" aria-hidden="true">
+        <div class="hex-core"></div>
+        <div class="hex-hand"></div>
+      </div>
+      <div class="acquisition-copy">
+        <p>ACQUIRING EXTRATERRESTRIAL SOLID-BODY APPROACH GEOMETRY</p>
+        <span id="overlayStatus">JPL/CNEOS MASS-TRANSPORT BUS PENDING</span>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">
+            LOCAL PLANETARY INTERSECTION RISK AND EXTRATERRESTRIAL
+            MASS-TRANSPORT REGISTER
+          </p>
+          <h1>LPIRAEMTR</h1>
+        </div>
+        <div class="topbar-actions">
+          <button
+            id="refreshButton"
+            class="icon-button"
+            type="button"
+            title="REINITIATE ACQUISITION"
+            aria-label="REINITIATE ACQUISITION"
+          >
+            ⟳
+          </button>
+          <div class="status-stack" aria-live="polite">
+            <span id="feedStatus">NEOWS BUS: COLD</span>
+            <span id="eventStatus">PROXIMITY EVENT: UNRESOLVED</span>
+            <span id="recurrenceStatus">RECURRENCE MODEL: PENDING</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="instrument-grid">
+        <section class="panel panel-primary" aria-labelledby="nextTitle">
+          <div class="panel-head">
+            <h2 id="nextTitle">NEXT EXTRATERRESTRIAL SOLID-BODY PROXIMITY EVENT</h2>
+            <span id="sourceMode">SOURCE: PENDING</span>
+          </div>
+          <div class="primary-readout">
+            <span>PROXIMITY EVENT COUNTDOWN</span>
+            <strong id="eventCountdown">-- ks</strong>
+          </div>
+          <div class="metric-grid three">
+            <div class="metric">
+              <span>OBJECT DESIGNATION</span>
+              <strong id="objectName">--</strong>
+            </div>
+            <div class="metric">
+              <span>JPL SMALL-BODY IDENTIFIER</span>
+              <strong id="objectId">--</strong>
+            </div>
+            <div class="metric">
+              <span>POTENTIALLY HAZARDOUS CLASSIFICATION</span>
+              <strong id="hazardFlag">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="objectTitle">
+          <div class="panel-head">
+            <h2 id="objectTitle">SOLID-BODY PHOTOMETRIC AND MASS PROXY</h2>
+            <span>DENSITY ASSUMPTION: 3.000 × 10³ kg·m⁻³</span>
+          </div>
+          <div class="metric-list">
+            <div class="metric">
+              <span>OBJECT ABSOLUTE MAGNITUDE</span>
+              <strong id="absoluteMagnitude">--</strong>
+            </div>
+            <div class="metric">
+              <span>ESTIMATED DIAMETRIC RANGE</span>
+              <strong id="diameterRange">-- m</strong>
+            </div>
+            <div class="metric">
+              <span>ESTIMATED SOLID-BODY MASS RANGE</span>
+              <strong id="massRange">-- kg</strong>
+            </div>
+            <div class="metric">
+              <span>KINETIC ENERGY PROXY RANGE</span>
+              <strong id="energyRange">-- J</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="approachTitle">
+          <div class="panel-head">
+            <h2 id="approachTitle">TERRESTRIAL APPROACH GEOMETRY</h2>
+            <span id="approachStatus">GEOMETRY: PENDING</span>
+          </div>
+          <div class="metric-list">
+            <div class="metric">
+              <span>RELATIVE APPROACH VELOCITY</span>
+              <strong id="relativeVelocity">-- m·s⁻¹</strong>
+            </div>
+            <div class="metric">
+              <span>MINIMUM TERRESTRIAL SEPARATION</span>
+              <strong id="missDistance">-- m</strong>
+            </div>
+            <div class="metric">
+              <span>APPROACH TEMPORAL ORIGIN</span>
+              <strong id="approachOrigin">-- ks UTC</strong>
+            </div>
+            <div class="metric">
+              <span>GRAVITATIONAL PRIMARY</span>
+              <strong id="orbitingBody">EARTH</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel canvas-panel" aria-labelledby="canvasTitle">
+          <div class="panel-head">
+            <h2 id="canvasTitle">PLANETARY MISS-DISTANCE DISPLAY</h2>
+            <span id="canvasStatus">RETURN FIELD: PENDING</span>
+          </div>
+          <div class="approach-stage">
+            <canvas id="approachCanvas"></canvas>
+            <div class="approach-grid" aria-hidden="true"></div>
+            <div class="earth-marker" aria-hidden="true"></div>
+          </div>
+          <div class="metric-grid four">
+            <div class="metric">
+              <span>LUNAR DISTANCE NORMALIZATION</span>
+              <strong id="lunarDistance">-- LD</strong>
+            </div>
+            <div class="metric">
+              <span>REGISTERED APPROACH OBJECTS</span>
+              <strong id="objectCount">--</strong>
+            </div>
+            <div class="metric">
+              <span>HAZARDOUS CHANNEL COUNT</span>
+              <strong id="hazardCount">--</strong>
+            </div>
+            <div class="metric">
+              <span>FEED TEMPORAL WINDOW</span>
+              <strong id="feedWindow">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel recurrence-panel" aria-labelledby="recurrenceTitle">
+          <div class="panel-head">
+            <h2 id="recurrenceTitle">HISTORICAL IMPACT RECURRENCE DISPLACEMENT REGISTER</h2>
+            <span>FREQUENCY PROJECTION IS NOT EVENT PREDICTION</span>
+          </div>
+          <div id="recurrenceGrid" class="recurrence-grid"></div>
+          <div class="derivation-box">
+            <span>INDIVIDUAL EVENT ARRIVAL TIME: INDETERMINATE</span>
+            <span id="statisticalState">STATISTICAL INTERVAL STATE: CALCULATING</span>
+          </div>
+        </section>
+
+        <section class="panel table-panel" aria-labelledby="registerTitle">
+          <div class="panel-head">
+            <h2 id="registerTitle">APPROACH OBJECT REGISTER</h2>
+            <span id="tableStatus">REGISTER: EMPTY</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>OBJECT</th>
+                  <th>APPROACH ORIGIN</th>
+                  <th>SEPARATION</th>
+                  <th>VELOCITY</th>
+                  <th>DIAMETER</th>
+                  <th>PHA</th>
+                </tr>
+              </thead>
+              <tbody id="objectBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <noscript>PLANETARY INTERSECTION COMPUTATION CORE ABSENT</noscript>
+    <script src="app.js"></script>
+  </body>
+</html>
